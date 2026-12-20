@@ -12,6 +12,7 @@ Regras do usuário (20/12/2026): **FASE 1 = gerar TODAS as imagens. FASE 2 = ger
 - **20/12/2026 07:45**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca.
 - **20/12/2026 08:45**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca.
 - **20/12/2026 09:46**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca. (Dica: se a aba do Chrome 'dormir', abrir aba nova; a janela nova tem 1536x686, + em (613,342), Mais ferramentas (700,589).)
+- **20/12/2026 11:55**: 'Criar vídeo' voltou ativo e gerei 3 clipes (arca clip02, tenda clip01 e clip02); depois desabilitou de novo (cota de vídeo ~3 clipes por janela de ~5 h?). FASE 2 item 1 (arca, 60 s) e item 2 (tenda, 240 s) PRONTOS em `04_VIDEOS_FINAIS_LOOP`. **Próximo: 06 deserto (clip01).** Scripts novos: `scripts/mv_clip.sh <cena> <take> <NN>` (move o download) e `scripts/loop.sh <saida> <seg> <clips...>` (chama make_loop.ps1 certo). Obs: a tenda tem texto hebraico na própria imagem (faixas do tecido).
 
 ## Como gerar (passo a passo — ver também a memória `cantata-2026-workflow`)
 **Imagem (Gemini, conta jobrandao2718 = URL `https://gemini.google.com/u/4/image`)**: abrir a URL, tirar screenshot, clicar na caixa "Descreva sua imagem", digitar `PROMPT + STYLE`, Enter, esperar ~30 s; no resultado clicar "..." (canto superior direito da imagem) > Baixar. O download cai sozinho em `01_ENTRADA_DOWNLOADS`; mover/renomear para `02_IMAGENS/<cena>/<take>/<cena>_<take>_imgNN.jpeg`. Sempre tirar screenshot antes de clicar (a posição dos menus muda com a janela). Mostrar a imagem ao usuário só no fim do lote (ele pode estar offline).
@@ -113,7 +114,7 @@ Status: `[ ]` pendente, `[x]` feita. Imagem salva em `02_IMAGENS/<pasta>/`.
 ## FASE 2 — CLIPES (só depois de TODAS as imagens)
 Loop = 2 clipes diferentes da mesma imagem, ~10 s cada, montar com `make_loop.ps1` até a duração. Prompt de movimento padrão: `Static locked-off camera, no camera movement. Gentle ambient motion only: <elementos da cena>. Seamless loop: the final frame matches the first frame. No people, no text, no watermark. <som ambiente>.`
 Já feitos: 04 Éden dia, 04 Árvore, 04 Éden noite (loops de 1 min em `04_VIDEOS_FINAIS_LOOP`).
-- [ ] 05 arca construção (1 min) · [ ] 06 tenda (**4 min**) · [ ] 06 deserto (1 min) · [ ] 06 altar (2 min) · [ ] 06 ovelha (aproximação + loop ~1:15) · [ ] 10 Egito (2 min) · [ ] 12 Maria (2 min) · [ ] 13 estábulo externo (2 min) · [ ] 14 estábulo interno (2 min) · [ ] 16 Feliz Natal (2 min, letras animadas na montagem)
+- [x] 05 arca construção (1 min) · [x] 06 tenda (**4 min**) · [ ] 06 deserto (1 min) · [ ] 06 altar (2 min) · [ ] 06 ovelha (aproximação + loop ~1:15) · [ ] 10 Egito (2 min) · [ ] 12 Maria (2 min) · [ ] 13 estábulo externo (2 min) · [ ] 14 estábulo interno (2 min) · [ ] 16 Feliz Natal (2 min, letras animadas na montagem)
 - [ ] 01 abertura (~8 clipes) · [ ] 02 livro (3 clipes) · [ ] 05 dilúvio (~8 clipes, 2 min) · [ ] 11 Mar Vermelho (~18 clipes, montar em **5:01** sincronizado com `00_AUDIOS/11_...mp3`) · [ ] 15 Jesus nasceu (~12 clipes, 4:00, **sem áudio de música**, só ambiente) · [ ] 03 clipe dança (~14 clipes, montar em **6:00** com `00_AUDIOS/03_...mp3`)
 
 
