@@ -1,0 +1,121 @@
+# FILA DE PRODUÇÃO — prompts e status (documento mestre para qualquer sessão continuar)
+
+Regras do usuário (20/12/2026): **FASE 1 = gerar TODAS as imagens. FASE 2 = gerar os clipes (por último).** Fundos mantêm o som ambiente do Veo. Cena 15 (Jesus nasceu) **sem áudio de música**. Controlar tudo sem pedir autorização; usuário pode estar offline.
+Áudios reais (em `00_AUDIOS`): cena 11 "Cantarei ao Senhor" = **5:01**; cena 03 "Quero Conhecer Jesus" = **6:00**. (Os tempos 5:11 e 7:00 ditos antes estavam errados.)
+
+## BLOQUEIOS
+- **RESOLVIDO 20/12/2026 ~06:30**: cota renovou às 05:30; as 38 imagens restantes foram geradas. **FASE 1 CONCLUÍDA (57/57, 0 itens `[ ]`).** Próximo passo: FASE 2 (clipes).
+- **20/12/2026 ~04:20 (horário local)**: Gemini (conta jobrandao2718, Plus) atingiu o limite de imagens. Mensagem: "I can create more images as soon as your limit resets. Check your usage in Settings." / banner "Limite atingido · Redefinido às 05:30". Geradas 19 de 57 imagens da FASE 1 nesta sessão (~1 h antes do limite). **Próxima imagem a gerar: `01_abertura_resumo/.../img06`** (img06 e img07 falharam por causa do limite). Retomar após 05:30 seguindo a ordem da lista.
+- Dica de automação que funcionou: navegar para `/u/4/image`, esperar 4 s, focar o campo via JS (`document.querySelector('[contenteditable="true"]').focus()`), digitar, Enter, esperar ~38 s, "..." (1235,294) > esperar 2 s > Baixar (1172,337) com janela 1536x742. Nomes: `<cena>_<take>_imgNN.jpeg`.
+- **20/12/2026 (sessão de clipes, pouco depois das 04:20)**: em `/u/4/app` o menu + > Mais ferramentas mostra **'Criar vídeo' e 'Criar música' DESABILITADOS (cinza)** enquanto o banner 'Limite atingido · Redefinido às 05:30' está ativo (o limite parece compartilhado com imagens). Nenhum clipe foi gerado. **Próximo item: FASE 2 item 1 (05 arca construção)**; retomar após 05:30 e verificar se 'Criar vídeo' fica ativo.
+- **20/12/2026 ~06:35 (sessão de clipes, retomada)**: depois das 05:30 'Criar vídeo' voltou a ficar ativo e gerei **1 clipe** (05 arca, clip01, salvo em `03_VIDEOS_BRUTOS/05_noe/take01_arca_construcao/05_noe_take01_arca_construcao_clip01.mp4`, 1280x720, 10 s, com áudio, sem pessoas). Ao tentar o 2º clipe, 'Criar vídeo' voltou a ficar **desabilitado (cinza)** no menu + > Mais ferramentas ('Criar música' continua ativo), sem mensagem de texto — cota de VÍDEO do Plus esgotada após 1 clipe. **Próximo: clip02 da arca (prompt: nuvens de tempestade rolando, poeira rasteira, cordas balançando), depois 06 tenda...** Testar de novo mais tarde (reset de cota desconhecido; abrir o menu e ver se 'Criar vídeo' está ativo). Macro que funcionou: navegar /u/4/app, + (613,370), Mais ferramentas (700,617), tecla Right, Criar vídeo (906,425), `find` file-input + file_upload, clicar caixa (800,554), digitar, Enter, ~2,5 min, rolar, '...' sob o vídeo > Baixar vídeo.
+- **20/12/2026 07:45**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca.
+- **20/12/2026 08:45**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca.
+- **20/12/2026 09:46**: checagem horária — 'Criar vídeo' ainda desabilitado. Próximo: clip02 da arca. (Dica: se a aba do Chrome 'dormir', abrir aba nova; a janela nova tem 1536x686, + em (613,342), Mais ferramentas (700,589).)
+
+## Como gerar (passo a passo — ver também a memória `cantata-2026-workflow`)
+**Imagem (Gemini, conta jobrandao2718 = URL `https://gemini.google.com/u/4/image`)**: abrir a URL, tirar screenshot, clicar na caixa "Descreva sua imagem", digitar `PROMPT + STYLE`, Enter, esperar ~30 s; no resultado clicar "..." (canto superior direito da imagem) > Baixar. O download cai sozinho em `01_ENTRADA_DOWNLOADS`; mover/renomear para `02_IMAGENS/<cena>/<take>/<cena>_<take>_imgNN.jpeg`. Sempre tirar screenshot antes de clicar (a posição dos menus muda com a janela). Mostrar a imagem ao usuário só no fim do lote (ele pode estar offline).
+**STYLE (acrescentar a todo prompt):** `Cinematic 16:9, ultra detailed photorealistic, high-end Veo cinematic film look, rich natural lighting, static composition suitable as a stage backdrop, no text, no watermark, no logo.`
+**NO-PEOPLE:** acrescentar `no people, no animals` exceto onde a linha disser que pessoas são permitidas.
+**Clipe (fase 2)**: `https://gemini.google.com/u/4/app` > `+` > Mais ferramentas > Criar vídeo; `find` o `file-input` oculto e usar `file_upload` com a imagem; digitar o prompt de movimento; Enter; ~90 s; "..." sob o vídeo > Baixar vídeo; mover para `03_VIDEOS_BRUTOS/<cena>/<take>/<...>_clipNN.mp4`; montar com `scripts/make_loop.ps1`.
+**Só uma sessão por vez usa o Chrome** (aba id muda; usar `tabs_context_mcp`).
+
+## FASE 1 — IMAGENS
+Status: `[ ]` pendente, `[x]` feita. Imagem salva em `02_IMAGENS/<pasta>/`.
+
+### Já prontas
+- [x] 04 Éden de dia (Gemini) · [x] 04 Árvore da vida (Gemini) · [x] 04 Éden de noite (quadro limpo do vídeo original)
+- [x] 06 tenda `06_abraao/take01_tenda` · [x] 12 Maria `12_casa_maria/take01_quarto_janela` · [x] 14 estábulo interno `14_estabulo_interno/take01_interno_vazio` (quadros limpos dos vídeos de referência)
+
+### 05 Noé (7)
+- [x] `05_noe/take01_arca_construcao/img01` — Colossal wooden ark half-built on dry cracked land at golden hour, wooden scaffolding and ladders, massive curved ribs and partly planked hull, stacked timber and ropes, dark storm clouds gathering far away, dust in the air, epic scale. No people, no animals.
+- [x] `05_noe/take02_diluvio/img01` — Low-angle view of the enormous sealed wooden ark with its great door tightly CLOSED, weathered planks and iron bands, dry muddy ground, ominous heavy clouds, first raindrops and a distant flash of lightning. No people, no animals.
+- [x] `05_noe/take02_diluvio/img02` — Heavy torrential rain over a dark plain, rising brown floodwater flooding stone and mud-brick houses in the distance, the ark standing in the background, dramatic stormy sky. No people.
+- [x] `05_noe/take02_diluvio/img03` — Rushing flood waters destroying and sweeping away ancient mud-brick houses and trees, debris in churning water, dark storm clouds, rain, lightning. No people, no animals.
+- [x] `05_noe/take02_diluvio/img04` — The enormous wooden ark afloat on a stormy ocean with giant waves, rain and wind, dramatic dark sky with sun rays breaking through clouds, epic wide shot. No people.
+- [x] `05_noe/take02_diluvio/img05` — The ark seen from the side riding huge dark waves under a violent lightning storm, spray and foam, cinematic and epic. No people.
+- [x] `05_noe/take02_diluvio/img06` — Calm endless sea after the flood at dawn, the ark floating peacefully far away, golden light breaking through parting clouds with sun rays, hope and peace. No people.
+
+### 06 Abraão (4)
+- [x] `06_abraao/take02_deserto/img01` — Wide biblical desert landscape at golden hour, a winding dusty path through rolling sand dunes and rocky hills, dramatic cloud-filled sky with long cloud shadows, a few dry bushes, warm light. No people, no animals.
+- [x] `06_abraao/take03_altar/img01` — A rough stone altar made of piled stones in the center of a hilltop clearing, olive trees and dry grass and wildflowers around, soft dawn light with mist, dramatic sky, sacred quiet atmosphere. No people, no animals.
+- [x] `06_abraao/take04_ovelha/img01` — Same hilltop clearing with the stone altar in the middle, in the far background a small white sheep appears near thorny bushes, dawn light, olive trees, mist. (starting wide frame; no people)
+- [x] `06_abraao/take04_ovelha/img02` — Close-up of a white sheep with its wool caught and entangled in a thorn thicket (a ram stuck in a thicket) near a stone altar, soft golden dawn light, shallow depth of field, tense gentle mood. No people.
+
+### 10 Moisés — Egito (1)
+- [x] `10_moises_egito/take01_visao_aerea/img01` — High aerial view from a hill over the whole ancient Egyptian city of Moses' time: sandstone temples and pyramids, obelisks, mud-brick houses, the Nile with boats and palms, construction sites with scaffolding where many tiny slaves carry heavy stones and bricks and people walk the streets, warm hazy sunlight, epic scale. (many tiny people allowed, no close faces)
+
+### 13 Estábulo externo (1)
+- [x] `13_estabulo_externo/take01_externo_estrela/img01` — Exterior of a simple stone and thatched stable at night in Bethlehem, a warm golden light glowing from inside and spilling out, a donkey, an ox and sheep gathered at the entrance looking toward the glowing center, a brilliant big star shining above the roof with soft rays, deep blue starry sky, quiet hills in the distance, magical holy atmosphere. (animals allowed, no people)
+
+### 16 Feliz Natal (1)
+- [x] `16_feliz_natal/take01_texto_animado/img01` — Elegant empty Christmas background: deep red silk fabric folds with gold ribbon, glowing golden stars, soft bokeh lights and sparkles, spotlight rays, plenty of clean empty space in the center for a title. No text, no characters.
+
+### 01 Abertura "Eu sou a história" (8) — fundo preto + estrelas
+- [x] `01_abertura_resumo/take01_estrelas_e_topicos/img01` — Pure deep black space with a delicate field of tiny distant stars, subtle depth, very dark, minimal.
+- [x] `.../img02` — Ancient parchment pages and old manuscript sheets floating weightlessly in black starry space, golden dust particles, warm amber glow. No readable text.
+- [x] `.../img03` — Golden silhouettes of an ancient royal crown and the ruins of a fallen empire (broken columns) glowing in black starry space, warm amber light.
+- [x] `.../img04` — Dramatic golden-sepia silhouettes in black starry space: an ancient battlefield with spears and banners fading into smoke, a ship leaving a harbor, a glowing tear of light. No faces.
+- [x] `.../img05` — Constellation-like glowing golden paths that fork and never close, forming abstract question marks of light across black starry space.
+- [x] `.../img06` — A single bright lonely star in vast dark space, everything else faded, peaceful and solemn.
+- [x] `.../img07` — Primordial formless void: dark swirling cosmic mist from which earth, sea and sky are beginning to take shape, deep blues and gold, epic.
+- [x] `.../img08` — Warm golden halo of divine light radiating from the center like a heart of light in black starry space, purpose of love, soft and glorious.
+
+### 02 Livro (3)
+- [x] `02_livro_abrindo/take01_livro/img01` — A large antique leather-bound book, closed, on a dark surface in black starry space, gold embossed cross on the cover, golden dust and warm candlelight glow.
+- [x] `.../img02` — The same antique book opening with pages fanning and turning mid-air, golden light bursting from the pages, particles of light.
+- [x] `.../img03` — The same antique book lying open to a blank aged parchment page with empty clean space for handwriting, warm golden glow, candle light, dark starry background. No text.
+
+### 11 Mar Vermelho (12) — pessoas em silhueta/plano aberto permitidas
+- [x] `11_mar_vermelho/take01_saida_egito/img01` — Biblical exodus: a huge crowd of Israelites with sheep and carts walking through a vast desert at dawn, seen from far in warm silhouette, dust in the air, epic wide cinematic shot.
+- [x] `.../take02_perseguicao_coluna_fogo/img01` — At dusk a towering pillar of fire in the sky behind the Israelite people in the desert, dark threatening dust cloud of the Egyptian army and chariots on the far horizon, dramatic.
+- [x] `.../take02_perseguicao_coluna_fogo/img02` — Moses seen from behind in silhouette praying on a rock, arms raised, with the pillar of fire glowing over a stormy sky, epic cinematic mood.
+- [x] `.../take03_moises_abre_mar/img01` — Moses seen from behind standing at the edge of the Red Sea raising his staff, wind blowing his robe, stormy sky, rays of light, dramatic.
+- [x] `.../take03_moises_abre_mar/img02` — The Red Sea miraculously parting with enormous walls of water on both sides and a dry path between, dramatic storm clouds and light, epic wide shot.
+- [x] `.../take03_moises_abre_mar/img03` — Close view inside the parted sea: towering glowing walls of water on both sides, dry seabed path, light shafts from above.
+- [x] `.../take04_povo_atravessa/img01` — A large crowd of Israelites crossing the dry seabed between the walls of water, wide shot, silhouettes, sheep and carts, epic.
+- [x] `.../take04_povo_atravessa/img02` — Closer view of Israelite families crossing between the walls of water, hands holding children, robes blowing, awe and relief (faces not in sharp focus).
+- [x] `.../take05_soldados_carros_na_agua/img01` — Egyptian chariots and horses caught in the returning sea, wheels breaking, the walls of water collapsing, huge waves and foam, dramatic (no gore, no faces).
+- [x] `.../take05_soldados_carros_na_agua/img02` — Aftermath: wrecked chariot wheels, shields and debris floating on churning sea, storm clearing.
+- [x] `.../take06_comemoracao/img01` — Israelites celebrating on the far shore at sunrise, dancing with tambourines and raised arms, in warm silhouette, joyful.
+- [x] `.../take06_comemoracao/img02` — Golden sunrise over the calm Red Sea with a pillar of light in the sky, peace and victory, wide.
+
+### 15 Jesus nasceu (8) — sem pessoas, sem bebê
+- [x] `15_jesus_nasceu/take01_manjedoura/img01` — Close view of a rustic wooden manger filled with straw, soft golden glow inside it, warm lantern light, dust and fireflies of light, stone wall behind. Empty manger, no baby, no people.
+- [x] `.../take01_manjedoura/img02` — The wooden manger seen from the front in a rustic stable, straw glowing with golden light, small animals' silhouettes (ox and donkey) softly lit beside it. No people, no baby.
+- [x] `.../take02_ceu_estrelado/img01` — Immense deep-blue night sky full of stars over quiet hills of Bethlehem, the Milky Way, one star slightly brighter, peaceful.
+- [x] `.../take02_ceu_estrelado/img02` — The Star of Bethlehem shining intensely above a stable on a hill, long light rays, deep blue starry sky.
+- [x] `.../take03_ceu_se_abrindo/img01` — Night sky clouds parting wide to reveal glowing golden heavenly light with huge rays, majestic and divine, over silent hills.
+- [x] `.../take03_ceu_se_abrindo/img02` — Wonders of heaven: golden light beams and sparkling particles descending from an open sky onto a small stable below, awe-inspiring. No people.
+- [x] `.../take04_externo_com_ceu/img01` — Wide view of the humble stable from outside with the manger glowing in the open front, the starry sky and big star above, golden light spilling out.
+- [x] `.../take04_externo_com_ceu/img02` — The stable glowing in the valley under the open golden sky, soft mist, fireflies of light, glorious silent night.
+
+### 03 "Quero Conhecer Jesus" (12) — escuro -> cor -> glória; pessoas em silhueta permitidas em `take04`
+- [x] `03_clipe_danca/take01_escuridao_estrelas/img01` — Very dark night, black and deep violet sky with faint stars, almost no color, mysterious, first hints of blue light at the horizon.
+- [x] `.../take02_jardim_amanhecer/img01` — A beautiful garden at early dawn with flowers beginning to open, soft pink and teal light, mist, colors growing.
+- [x] `.../take03_montanhas_mar/img01` — Majestic mountains at sunrise, golden light on the peaks, valleys in mist, vivid sky.
+- [x] `.../take03_montanhas_mar/img02` — Calm sea at dawn under a rose and gold sky, glittering water, peaceful and wide.
+- [x] `.../take04_adoracao/img01` — Worship scene at golden dusk: a crowd of people seen from behind in silhouette with raised hands, beautiful warm glowing sky, light rays, beautiful place (no faces).
+- [x] `.../take04_adoracao/img02` — A group of people worshipping with hands raised on a hill under a vivid sky, sunset, lens flare, silhouettes.
+- [x] `.../take05_fogo_altar/img01` — A sacred worship fire burning on a stone altar at night, sparks rising into a deep blue and orange sky, passionate and powerful. No people.
+- [x] `.../take05_fogo_altar/img02` — Heaven and earth: golden light descending from the clouds over a mountain landscape and a sea, fire glowing on the horizon.
+- [x] `.../take06_ceu_dourado/img01` — A vast golden sky with huge rays of divine light bursting through radiant clouds, glorious.
+- [x] `.../take07_coroa_trono_cruz/img01` — A radiant golden crown glowing in the center of a golden heavenly sky, rays of light, sparkling particles. No people.
+- [x] `.../take07_coroa_trono_cruz/img02` — A majestic golden throne in a kingdom of dazzling golden light and clouds, glorious and heavenly. No people.
+- [x] `.../take07_coroa_trono_cruz/img03` — A large wooden cross on a hill against a glorious golden sky with radiant light rays. No people.
+
+## FASE 2 — CLIPES (só depois de TODAS as imagens)
+Loop = 2 clipes diferentes da mesma imagem, ~10 s cada, montar com `make_loop.ps1` até a duração. Prompt de movimento padrão: `Static locked-off camera, no camera movement. Gentle ambient motion only: <elementos da cena>. Seamless loop: the final frame matches the first frame. No people, no text, no watermark. <som ambiente>.`
+Já feitos: 04 Éden dia, 04 Árvore, 04 Éden noite (loops de 1 min em `04_VIDEOS_FINAIS_LOOP`).
+- [ ] 05 arca construção (1 min) · [ ] 06 tenda (**4 min**) · [ ] 06 deserto (1 min) · [ ] 06 altar (2 min) · [ ] 06 ovelha (aproximação + loop ~1:15) · [ ] 10 Egito (2 min) · [ ] 12 Maria (2 min) · [ ] 13 estábulo externo (2 min) · [ ] 14 estábulo interno (2 min) · [ ] 16 Feliz Natal (2 min, letras animadas na montagem)
+- [ ] 01 abertura (~8 clipes) · [ ] 02 livro (3 clipes) · [ ] 05 dilúvio (~8 clipes, 2 min) · [ ] 11 Mar Vermelho (~18 clipes, montar em **5:01** sincronizado com `00_AUDIOS/11_...mp3`) · [ ] 15 Jesus nasceu (~12 clipes, 4:00, **sem áudio de música**, só ambiente) · [ ] 03 clipe dança (~14 clipes, montar em **6:00** com `00_AUDIOS/03_...mp3`)
+
+
+## ORQUESTRAÇÃO E FASE 3 (atualizado 20/12/2026 — usuário offline, finalizar tudo sozinho)
+- Ordem: FASE 1 (imagens) -> FASE 2 (clipes, sessões em sequência, uma por vez no Chrome: 1) loops curtos 05/06/10/13/16 + 2) 12/14 já com imagem, 3) cenas 01, 02, 05 dilúvio, 4) cena 11, 5) cena 15, 6) cena 03) -> FASE 3.
+- **Montagem por cena** (cada cena deve terminar com um arquivo em `04_VIDEOS_FINAIS_LOOP/<cena>/<cena>_<take>_FINAL_*.mp4`; o nome precisa conter `take0N` quando a cena tiver takes, para o `finalize.py` achar):
+  - loops: `scripts/make_loop.ps1 -Clips <clipes brutos> -Seconds <duração> -Out <final>` (tenda 240, deserto 60, altar 120, arca construção 60, Egito 120, Maria 120, estábulo fora 120, estábulo dentro 120, Feliz Natal 120 com texto animado "Feliz Natal" sobre o fundo; texto composto com ffmpeg drawtext ou PIL, fonte elegante dourada).
+  - films com sequência de clipes (01, 02, 05 dilúvio, 06 ovelha, 11, 15, 03): concatenar os clipes (reordenar/repetir/câmera lenta 0,5x quando precisar, dissolvências de 1 s) até a duração. **Cena 11 = 5:01 com o áudio `00_AUDIOS/11_cantarei_ao_senhor_5m01s.mp3`; cena 03 = 6:00 com `00_AUDIOS/03_quero_conhecer_jesus_6m00s.mp3`; cena 15 = 4:00 SEM música (só áudio ambiente do Veo); cena 02 e 01 com som ambiente (a narração será colocada pelo usuário no palco).** Textos da cena 01 (tópicos) e da página do livro na cena 02: opcionais, só se der para compor bem; cena 03 sem texto.
+- Já prontos: `EX01_trovao` (vídeo com relâmpagos sincronizados no TROVAO.aac, 3:20) e `EX02_transicao` (tela preta 10 s) em `04_VIDEOS_FINAIS_LOOP`.
+- **FASE 3**: `python -I 00_DOCUMENTACAO/scripts/finalize.py` -> cria `05_VIDEOS_FINAIS_ORDEM/` (só os finais, numerados em ordem cronológica) e `CANTATA_2026_SLIDES.pptx` (um slide por vídeo, autoplay + loop infinito, transições pretas entre cenas). Depois `python -I 00_DOCUMENTACAO/scripts/verify_pptx.py CANTATA_2026_SLIDES.pptx` deve mostrar 0 problemas. O script avisa "FALTA:" para cena sem final: conferir que não falta nenhuma.
+- Relatório final para o usuário: lista do que foi feito, o que ficou duvidoso, tamanhos, e que o trovão ficou como extra (posição na cantata a definir) e a transição só entra entre grupos de cenas.
