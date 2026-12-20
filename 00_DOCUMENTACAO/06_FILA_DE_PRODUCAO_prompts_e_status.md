@@ -104,6 +104,12 @@ Status: `[ ]` pendente, `[x]` feita. Imagem salva em `02_IMAGENS/<pasta>/`.
 - [x] `.../take07_coroa_trono_cruz/img02` — A majestic golden throne in a kingdom of dazzling golden light and clouds, glorious and heavenly. No people.
 - [x] `.../take07_coroa_trono_cruz/img03` — A large wooden cross on a hill against a glorious golden sky with radiant light rays. No people.
 
+## FASE 1B — IMAGENS EXTRAS (pedido do usuário, 20/12/2026) — CONCLUÍDA
+- [x] `05_noe/take03_arco_iris_pomba/img01` — topo de montanha, oliveira viçosa, céu azul, arco-íris, pomba branca, terra renovada. Sem pessoas.
+- [x] `06_abraao/take04_ovelha/img01` e `img02` — REFEITAS: cenário do monte Moriá ao entardecer/crepúsculo como protagonista, carneiro preso no arbusto ~20% (pequeno, terço inferior). Antigas movidas para `06_abraao/take04_ovelha/_antigas/`.
+- [x] `00_abertura_titulo/take01_titulo/img01` — céu estrelado, estrela dourada de Belém, livro aberto com luz dourada, montanhas e manjedoura ao fundo. SEM texto.
+- [x] `16_feliz_natal/take02_texto_final/img01` — cortinas vermelhas com fitas douradas, estrelas e bokeh; texto "Feliz Natal" dourado serifado (grafia conferida: correta, sem outro texto).
+
 ## FASE 2 — CLIPES (só depois de TODAS as imagens)
 Loop = 2 clipes diferentes da mesma imagem, ~10 s cada, montar com `make_loop.ps1` até a duração. Prompt de movimento padrão: `Static locked-off camera, no camera movement. Gentle ambient motion only: <elementos da cena>. Seamless loop: the final frame matches the first frame. No people, no text, no watermark. <som ambiente>.`
 Já feitos: 04 Éden dia, 04 Árvore, 04 Éden noite (loops de 1 min em `04_VIDEOS_FINAIS_LOOP`).
