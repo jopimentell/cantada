@@ -4,7 +4,10 @@
 B="/g/PROJETOS CLAUDE/CANTATA 2026"; R="$B/_REPO"; MSG="${1:-Atualizacao}"
 cd "$B" || exit 1
 mkdir -p "$R"
-for d in "ARQUIVOS FINAIS" 02_IMAGENS 08_ANIMACOES_SEM_VEO 00_DOCUMENTACAO; do
+# versoes antigas ficam so no repositorio (economiza disco); copia apenas as versoes presentes localmente
+mkdir -p "$R/ARQUIVOS FINAIS"
+for v in "$B/ARQUIVOS FINAIS"/*/; do n=$(basename "$v"); rm -rf "$R/ARQUIVOS FINAIS/$n"; mkdir -p "$R/ARQUIVOS FINAIS/$n"; cp -r "$v." "$R/ARQUIVOS FINAIS/$n/"; done
+for d in 02_IMAGENS 08_ANIMACOES_SEM_VEO 00_DOCUMENTACAO; do
   rm -rf "$R/$d"; mkdir -p "$R/$d"; cp -r "$B/$d/." "$R/$d/"
 done
 rm -rf "$R/00_DOCUMENTACAO/scripts/__pycache__"
