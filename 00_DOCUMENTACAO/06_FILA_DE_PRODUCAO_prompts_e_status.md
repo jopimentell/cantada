@@ -40,6 +40,8 @@ Regras do usuário (20/12/2026): **FASE 1 = gerar TODAS as imagens. FASE 2 = ger
 
 - 21/12: clipes suspensos por ordem do usuario ate nova autorizacao. Nada novo gerado, baixado ou montado apos isso (so leitura de e-mail do menu da conta nas abas /u/0, /u/1, /u/2; nenhuma geracao).
 
+- 21/12 ~13h (CONSUMO/BLOQUEIO): conta progr.jopimentell (/u/3, plano 'Plus'): /u/3/videos com campo de texto e seletor desativados (imagem da ovelha anexa, mas nao aceita digitar) e em /u/3/app '+ > Mais ferramentas > Criar video' aparece CINZA (sem mensagem de limite visivel). Nenhum clipe gerado nessa conta (0 de 3 autorizados). Pausado ate nova orientacao. Pendente: ovelha corrigida (camera parada, ovelha no mesmo ponto), 16 take02, 00 abertura.
+
 ## Como gerar (passo a passo — ver também a memória `cantata-2026-workflow`)
 **Imagem (Gemini, conta jobrandao2718 = URL `https://gemini.google.com/u/4/image`)**: abrir a URL, tirar screenshot, clicar na caixa "Descreva sua imagem", digitar `PROMPT + STYLE`, Enter, esperar ~30 s; no resultado clicar "..." (canto superior direito da imagem) > Baixar. O download cai sozinho em `01_ENTRADA_DOWNLOADS`; mover/renomear para `02_IMAGENS/<cena>/<take>/<cena>_<take>_imgNN.jpeg`. Sempre tirar screenshot antes de clicar (a posição dos menus muda com a janela). Mostrar a imagem ao usuário só no fim do lote (ele pode estar offline).
 **STYLE (acrescentar a todo prompt):** `Cinematic 16:9, ultra detailed photorealistic, high-end Veo cinematic film look, rich natural lighting, static composition suitable as a stage backdrop, no text, no watermark, no logo.`
