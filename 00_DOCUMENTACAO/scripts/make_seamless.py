@@ -23,17 +23,17 @@ cyc = os.path.join(t, "cyc.mp4")
 run([FF,"-y","-v","error","-i",C,"-filter_complex",fc,"-map","[v]","-map","[a]","-c:v","libx264","-crf","18","-preset","medium","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k",cyc])
 cd = dur(cyc)
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-if secs <= cd + 0.01:
+reps = max(1, round(secs / cd))          # duracao = multiplo EXATO do ciclo -> o arquivo todo termina igual ao inicio
+if reps == 1:
     shutil.copy2(cyc, out)
 else:
-    reps = int(secs // cd)
-    run([FF,"-y","-v","error","-stream_loop",str(reps),"-i",cyc,"-t",f"{secs}","-c","copy","-movflags","+faststart",out])
+    run([FF,"-y","-v","error","-stream_loop",str(reps-1),"-i",cyc,"-t",f"{reps*cd:.3f}","-c","copy","-movflags","+faststart",out])
 # confere primeiro x ultimo quadro do ciclo
 from PIL import Image, ImageChops
 import numpy as np
 a, b = os.path.join(t,"a.png"), os.path.join(t,"b.png")
-run([FF,"-y","-v","error","-i",cyc,"-frames:v","1",a])
-run([FF,"-y","-v","error","-sseof","-0.05","-i",cyc,"-update","1","-frames:v","1",b])
+run([FF,"-y","-v","error","-i",out,"-frames:v","1",a])
+run([FF,"-y","-v","error","-sseof","-0.3","-i",cyc,"-update","1","-vf","select=eq(n\\,0)+gte(n\\,0)","-frames:v","1000",b]) if False else run([FF,"-y","-v","error","-sseof","-0.15","-i",out,"-update","1",b])
 d = np.abs(np.asarray(Image.open(a).convert("L"),float)-np.asarray(Image.open(b).convert("L"),float)).mean()
 print(f"OK {out} ciclo={cd:.2f}s total={dur(out):.1f}s diff(primeiro,ultimo)={d:.2f}/255")
 shutil.rmtree(t, ignore_errors=True)

@@ -19,7 +19,7 @@ FPS, W, H = 24, 1920, 1080
 
 # (pasta imagens, prefixo take, pasta final Veo, filtro nome final, rótulo, tipo, duração de cada imagem (film) ou ciclo (loop), áudio)
 S = [
- ("00_abertura_titulo","","00_abertura_titulo","","Cena 00 - Abertura (titulo da cantata)","loop",24,None),
+ ("00_abertura_titulo","take02","00_abertura_titulo","","Cena 00 - Abertura (titulo da cantata)","loop",24,None),
  ("01_abertura_resumo","","01_abertura_resumo","","Cena 01 - Abertura (Eu sou a historia)","film",13.1,None),
  ("02_livro_abrindo","","02_livro_abrindo","","Cena 02 - O livro abrindo","film",10,None),
  ("03_clipe_danca","","03_clipe_danca","","Cena 03 - Clipe Quero Conhecer Jesus","film",0,"03_quero_conhecer_jesus_6m00s.mp3"),
@@ -185,9 +185,11 @@ class Deck:
 
 def build(mode):
     animated = mode == "animado"
-    folder = os.path.join(BASE, "09_ORDEM_CRONOLOGICA_ANIMADA" if animated else "07_ORDEM_CRONOLOGICA")
+    ATUAL = os.path.join(BASE, "ARQUIVOS FINAIS", "ATUAL")
+    folder = os.path.join(ATUAL, "VIDEOS_FINAIS" if animated else "IMAGENS_E_VIDEOS_EM_ORDEM")
     shutil.rmtree(folder, ignore_errors=True); os.makedirs(folder)
-    deck = Deck(os.path.join(BASE, "06_PPT_AUX_ANIMADO_v5" if animated else "06_PPT_AUX_IMAGENS_v5"))
+    extras = os.path.join(ATUAL, "EXTRAS"); os.makedirs(extras, exist_ok=True)
+    deck = Deck(os.path.join(BASE, "_TRABALHO", "aux_animado" if animated else "aux_imagens"))
     tr = final(TRANS, "")
     items, n, prev = [], 0, None
     entries = [(s, s[0].split("_")[0]) for s in S]
@@ -206,7 +208,7 @@ def build(mode):
             deck.video(tr, "Transicao (tela preta)", f"transicao_{n}")
         prev = grp
         if v:
-            shutil.copy2(v, os.path.join(folder, base + ("_ANIMADO" if src_kind == "anim" else "") + ".mp4"))
+            shutil.copy2(v, os.path.join(folder, base + (("_VEO_e_ANIMADO" if "Cena 15" in label else "_ANIMADO") if src_kind == "anim" else "_VEO") + ".mp4"))
             deck.video(v, label, base)
             print(("VIDEO  " if src_kind == "veo" else "ANIM   ") + label)
         else:
@@ -218,11 +220,11 @@ def build(mode):
     t = final(EXTRA[0], "")
     if t:
         n += 1
-        shutil.copy2(t, os.path.join(folder, f"{n:02d}_{slug(EXTRA[1])}.mp4"))
+        shutil.copy2(t, os.path.join(extras, f"{slug(EXTRA[1])}.mp4"))
         deck.video(t, EXTRA[1], f"{n:02d}_trovao")
     if tr:
-        shutil.copy2(tr, os.path.join(folder, "ZZ_transicao_tela_preta.mp4"))
-    deck.save(os.path.join(BASE, "CANTATA_2026_SLIDES_ANIMADO.pptx" if animated else "CANTATA_2026_SLIDES_IMAGENS.pptx"))
+        shutil.copy2(tr, os.path.join(extras, "transicao_tela_preta.mp4"))
+    deck.save(os.path.join(ATUAL, "CANTATA_2026_SLIDES_ANIMADO.pptx" if animated else "CANTATA_2026_SLIDES_IMAGENS.pptx"))
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "imagens"
