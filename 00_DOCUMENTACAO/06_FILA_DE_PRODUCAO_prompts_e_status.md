@@ -36,6 +36,10 @@ Regras do usuário (20/12/2026): **FASE 1 = gerar TODAS as imagens. FASE 2 = ger
 
 - 21/12 ~12h: /u/4/videos REABRIU. FEITO 06 take04 ovelha (imagem nova img01): clip01 (ovelha desce/aproxima e berra, enquadramento fecha em close) e clip02 (ovelha anda na rocha, planos estaveis), ambos 10 s com audio. Finais: 04_VIDEOS_FINAIS_LOOP/06_abraao/06_abraao_take04_ovelha_FINAL_LOOP_curto.mp4 (clip02, diff 1.70) e ..._curto_alt_clip01.mp4 (diff 1.73). Dois clipes consumidos da cota; proximo: 05 take03 arco-iris/pomba.
 
+- 21/12 ~12h10: FEITO 05 take03 arco-iris/pomba (1 clipe, final 05_noe_take03_arco_iris_pomba_FINAL_LOOP_curto.mp4, diff 1.59). Janela de 3 clipes esgotada (ovelha x2 + arco-iris); /u/4/videos com seletor desativado de novo. BLOQUEADO. Proximo: 16 take02 Feliz Natal (texto fixo), 00 abertura, 05 take02 diluvio, lote B, 2os clipes.
+
+- 21/12: clipes suspensos por ordem do usuario ate nova autorizacao. Nada novo gerado, baixado ou montado apos isso (so leitura de e-mail do menu da conta nas abas /u/0, /u/1, /u/2; nenhuma geracao).
+
 ## Como gerar (passo a passo — ver também a memória `cantata-2026-workflow`)
 **Imagem (Gemini, conta jobrandao2718 = URL `https://gemini.google.com/u/4/image`)**: abrir a URL, tirar screenshot, clicar na caixa "Descreva sua imagem", digitar `PROMPT + STYLE`, Enter, esperar ~30 s; no resultado clicar "..." (canto superior direito da imagem) > Baixar. O download cai sozinho em `01_ENTRADA_DOWNLOADS`; mover/renomear para `02_IMAGENS/<cena>/<take>/<cena>_<take>_imgNN.jpeg`. Sempre tirar screenshot antes de clicar (a posição dos menus muda com a janela). Mostrar a imagem ao usuário só no fim do lote (ele pode estar offline).
 **STYLE (acrescentar a todo prompt):** `Cinematic 16:9, ultra detailed photorealistic, high-end Veo cinematic film look, rich natural lighting, static composition suitable as a stage backdrop, no text, no watermark, no logo.`
