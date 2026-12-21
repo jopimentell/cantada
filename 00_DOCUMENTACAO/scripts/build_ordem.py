@@ -41,6 +41,8 @@ S = [
  ("15_jesus_nasceu","","15_jesus_nasceu","","Cena 15 - Jesus nasceu","film",30,None),
  ("16_feliz_natal","take02","16_feliz_natal","take02","Cena 16 - Feliz Natal","loop",24,None),
 ]
+# telas pretas so entre cenas importantes: danca>eden, eden>noe, noe>abraao, mar vermelho>maria
+TRANSICOES = {("03","04"),("04","05"),("05","06"),("11","12")}
 EXTRA = ("EX01_trovao", "Extra - Trovao")
 TRANS = "EX02_transicao"
 
@@ -83,8 +85,9 @@ def zoom_expr(n, loop, idx):
 
 def segment(img, out, secs, loop, idx, extra_vf=""):
     n = int(round(secs * FPS))
+    nf = n + 1 if loop else n   # loop: renderiza 1 quadro a mais -> ultimo quadro == primeiro
     z, x, y = zoom_expr(n, loop, idx)
-    vf = f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS}{extra_vf},format=yuv420p"
+    vf = f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,zoompan=z='{z}':x='{x}':y='{y}':d={nf}:s={W}x{H}:fps={FPS}{extra_vf},format=yuv420p"
     run([FF, "-y", "-v", "error", "-i", img, "-vf", vf, "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-an", out])
 
 def animate(scene):
@@ -184,7 +187,7 @@ def build(mode):
     animated = mode == "animado"
     folder = os.path.join(BASE, "09_ORDEM_CRONOLOGICA_ANIMADA" if animated else "07_ORDEM_CRONOLOGICA")
     shutil.rmtree(folder, ignore_errors=True); os.makedirs(folder)
-    deck = Deck(os.path.join(BASE, "06_PPT_AUX_ANIMADO" if animated else "06_PPT_AUX_IMAGENS"))
+    deck = Deck(os.path.join(BASE, "06_PPT_AUX_ANIMADO_v5" if animated else "06_PPT_AUX_IMAGENS_v5"))
     tr = final(TRANS, "")
     items, n, prev = [], 0, None
     entries = [(s, s[0].split("_")[0]) for s in S]
@@ -199,7 +202,7 @@ def build(mode):
             src_kind = "anim"
             if not os.path.exists(v):
                 print("FALTA animacao:", label); continue
-        if prev is not None and grp != prev and tr:
+        if prev is not None and (prev, grp) in TRANSICOES and tr:
             deck.video(tr, "Transicao (tela preta)", f"transicao_{n}")
         prev = grp
         if v:
