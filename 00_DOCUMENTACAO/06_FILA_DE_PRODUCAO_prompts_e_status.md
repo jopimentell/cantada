@@ -52,6 +52,10 @@ Regras do usuário (20/12/2026): **FASE 1 = gerar TODAS as imagens. FASE 2 = ger
 
 - 21/12 ~15h20 (FLOW /u/4, CONSUMO, FIM do lote): +3 geracoes (11 take01 img01, take02 img01, take05 img01), total 7 x 24 = 168 cred gastos (8 s, 720p, 1 saida, Omni 1.2 Flash). Saldo estimado ~82 (nao lido na tela; 250 iniciais). Todos os clipes 1280x720, 8 s, com audio, em 03_VIDEOS_BRUTOS: 02_livro_abrindo/take01_livro clip01+clip02; 11_mar_vermelho take01,02,03,04,05 clip01. Nenhum refeito. Finais NAO montados (a pedido).
 
+- 21/12 ~15h10 (FLOW /u/4, CONSUMO FINAL): +4 geracoes: ovelha corrigida (24, camera fixa, ok), Feliz Natal take02 (24), abertura 00 take02 (24), diluvio take02 img01 (10 cred, Veo 3.1 Lite, comeca seco e termina no mar). Total 11 geracoes na conta = 250 cred (7x24 + 3x24 + 10); saldo Flow /u/4 = 0 (aviso 'creditos acabaram', renova 2027-01-20). Finais montados (loop): 00, 06 ovelha, 16, 05 diluvio, 11 mar vermelho (make_cena11). PPTX ANIMADO/IMAGENS reconstruidos. PENDENTES sem Veo (ficam animados): 01, 03, 15, 05 take02 so 1 clipe, 11 take06.
+
+- 21/12 ~19h30 (FLOW /u/3 progr.jopimentell, CONSUMO): Gemini 'Criar video' indisponivel em /u/3 e /u/4 (menu so oferece Criar imagem). Flow /u/3 funcionou (250 cred, aceito so o dialogo de direitos de imagem). +7 clipes 8s 720p Omni (11 take02 img02, take03 img01/img03, take04 img02, take05 img02, take06 img01/img02) = 168 cred, saldo ~82. Cena 11 remontada SO com video (make_cena11_video.py: 19 clipes em camera lenta, sem imagem estatica/zoom), 301 s com a musica. PPTX reconstruidos.
+
 ## Como gerar (passo a passo — ver também a memória `cantata-2026-workflow`)
 **Imagem (Gemini, conta jobrandao2718 = URL `https://gemini.google.com/u/4/image`)**: abrir a URL, tirar screenshot, clicar na caixa "Descreva sua imagem", digitar `PROMPT + STYLE`, Enter, esperar ~30 s; no resultado clicar "..." (canto superior direito da imagem) > Baixar. O download cai sozinho em `01_ENTRADA_DOWNLOADS`; mover/renomear para `02_IMAGENS/<cena>/<take>/<cena>_<take>_imgNN.jpeg`. Sempre tirar screenshot antes de clicar (a posição dos menus muda com a janela). Mostrar a imagem ao usuário só no fim do lote (ele pode estar offline).
 **STYLE (acrescentar a todo prompt):** `Cinematic 16:9, ultra detailed photorealistic, high-end Veo cinematic film look, rich natural lighting, static composition suitable as a stage backdrop, no text, no watermark, no logo.`
@@ -148,6 +152,14 @@ Status: `[ ]` pendente, `[x]` feita. Imagem salva em `02_IMAGENS/<pasta>/`.
 - [x] `06_abraao/take04_ovelha/img01` e `img02` — REFEITAS: cenário do monte Moriá ao entardecer/crepúsculo como protagonista, carneiro preso no arbusto ~20% (pequeno, terço inferior). Antigas movidas para `06_abraao/take04_ovelha/_antigas/`.
 - [x] `00_abertura_titulo/take01_titulo/img01` — céu estrelado, estrela dourada de Belém, livro aberto com luz dourada, montanhas e manjedoura ao fundo. SEM texto.
 - [x] `16_feliz_natal/take02_texto_final/img01` — cortinas vermelhas com fitas douradas, estrelas e bokeh; texto "Feliz Natal" dourado serifado (grafia conferida: correta, sem outro texto).
+
+## FASE 1C — "Minh'Alma Engrandece" (Maria), 22/12/2026 — CONCLUÍDA
+Estilo dos vídeos `MARIA 01-04`. Conta progr.jopimentell (/u/3). Pasta `02_IMAGENS/12b_minhalma_maria/take01_minhalma/`.
+- [x] `img01` — Maria de costas, véu claro, ajoelhada em oração junto à janela ao entardecer.
+- [x] `img02` — caminho entre oliveiras subindo a colina ao nascer do sol.
+- [x] `img03` — campo de trigo dourado com cântaro de água.
+- [x] `img04` — pátio de pedra em Nazaré à noite, lamparinas e flores.
+- [x] `img05` — céu com raios de luz sobre pequena aldeia.
 
 ## FASE 2 — CLIPES (só depois de TODAS as imagens)
 Loop = 2 clipes diferentes da mesma imagem, ~10 s cada, montar com `make_loop.ps1` até a duração. Prompt de movimento padrão: `Static locked-off camera, no camera movement. Gentle ambient motion only: <elementos da cena>. Seamless loop: the final frame matches the first frame. No people, no text, no watermark. <som ambiente>.`

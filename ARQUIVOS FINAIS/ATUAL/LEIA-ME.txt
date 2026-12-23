@@ -10,7 +10,7 @@ ARQUIVOS DESTA PASTA
         _VEO_e_ANIMADO = mistura (cena 15: seus videos do coral em Veo + imagens animadas)
   EXTRAS\                            -> trovao (3:20 com o audio), transicao de tela preta e videos do coral limpos (sem marca d'agua).
 
-SITUACAO (Veo): Adao e Eva (3), arca, arco-iris e pomba, tenda, deserto, altar, Egito, Maria, estabulos (2) ja sao Veo.
-Ainda animados (sem Veo): abertura/titulo, cena 01, livro, danca (03), diluvio, ovelha, mar vermelho (11), cena 15 (parcial), Feliz Natal.
-Todos os loops terminam igual ao inicio. Cenas 03 e 11 tem a musica; as demais so som ambiente (cena 15 sem som).
+SITUACAO v10
+Refeitas: abertura 01 (45 s de fala + 20 s), criacao (cena nova antes do Eden), danca 03 (audio novo 2:33), Mar Vermelho (77 s: refrao 2x + estrofe),
+casa de Maria (so a janela) e cena nova "MinhAlma Engrandece" (4:12). Nomes: _VEO = video Veo; _ANIMADO = imagens animadas; _MONTAGEM = cortes do seu video.
 GitHub: https://github.com/jopimentell/cantada

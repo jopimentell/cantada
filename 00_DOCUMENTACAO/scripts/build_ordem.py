@@ -23,6 +23,7 @@ S = [
  ("01_abertura_resumo","","01_abertura_resumo","","Cena 01 - Abertura (Eu sou a historia)","film",13.1,None),
  ("02_livro_abrindo","","02_livro_abrindo","","Cena 02 - O livro abrindo","film",10,None),
  ("03_clipe_danca","","03_clipe_danca","","Cena 03 - Clipe Quero Conhecer Jesus","film",0,"03_quero_conhecer_jesus_6m00s.mp3"),
+ ("03b_criacao","","03b_criacao","","Cena 03b - A criacao","film",0,None),
  ("04_adao_e_eva","take01","04_adao_e_eva","take01","Cena 04 - Adao e Eva - Eden de dia","loop",24,None),
  ("04_adao_e_eva","take02","04_adao_e_eva","take02","Cena 04 - Adao e Eva - Arvore da vida","loop",24,None),
  ("04_adao_e_eva","take03","04_adao_e_eva","take03","Cena 04 - Adao e Eva - Eden de noite","loop",24,None),
@@ -36,13 +37,14 @@ S = [
  ("10_moises_egito","","10_moises_egito","","Cena 10 - Moises - Egito","loop",24,None),
  ("11_mar_vermelho","","11_mar_vermelho","","Cena 11 - Abertura do Mar (Cantarei ao Senhor)","film",0,"11_cantarei_ao_senhor_5m01s.mp3"),
  ("12_casa_maria","","12_casa_maria","","Cena 12 - Casa de Maria","loop",24,None),
+ ("12b_minhalma_maria","","12b_minhalma_maria","","Cena 12b - MinhAlma Engrandece","film",0,None),
  ("13_estabulo_externo","","13_estabulo_externo","","Cena 13 - Estabulo (fora)","loop",24,None),
  ("14_estabulo_interno","","14_estabulo_interno","","Cena 14 - Estabulo (dentro)","loop",24,None),
  ("15_jesus_nasceu","","15_jesus_nasceu","","Cena 15 - Jesus nasceu","film",30,None),
  ("16_feliz_natal","take02","16_feliz_natal","take02","Cena 16 - Feliz Natal","loop",24,None),
 ]
 # telas pretas so entre cenas importantes: danca>eden, eden>noe, noe>abraao, mar vermelho>maria
-TRANSICOES = {("03","04"),("04","05"),("05","06"),("11","12")}
+TRANSICOES = {("03","03b"),("04","05"),("05","06"),("11","12")}
 EXTRA = ("EX01_trovao", "Extra - Trovao")
 TRANS = "EX02_transicao"
 
@@ -207,8 +209,11 @@ def build(mode):
         if prev is not None and (prev, grp) in TRANSICOES and tr:
             deck.video(tr, "Transicao (tela preta)", f"transicao_{n}")
         prev = grp
+        if "Eden de noite" in label:
+            tv = final(EXTRA[0], "")
+            if tv: deck.video(tv, "Trovao (entre Eden de dia e Eden de noite)", "trovao_antes_noite")
         if v:
-            shutil.copy2(v, os.path.join(folder, base + (("_VEO_e_ANIMADO" if "Cena 15" in label else "_ANIMADO") if src_kind == "anim" else "_VEO") + ".mp4"))
+            shutil.copy2(v, os.path.join(folder, base + ("_VEO_e_ANIMADO" if ("Cena 15" in label or "12b" in label) else "_ANIMADO" if (src_kind == "anim" or any(k in label for k in ("Cena 01 ","Cena 03 "))) else "_MONTAGEM" if "03b" in label else "_VEO") + ".mp4"))
             deck.video(v, label, base)
             print(("VIDEO  " if src_kind == "veo" else "ANIM   ") + label)
         else:
@@ -221,7 +226,6 @@ def build(mode):
     if t:
         n += 1
         shutil.copy2(t, os.path.join(extras, f"{slug(EXTRA[1])}.mp4"))
-        deck.video(t, EXTRA[1], f"{n:02d}_trovao")
     if tr:
         shutil.copy2(tr, os.path.join(extras, "transicao_tela_preta.mp4"))
     deck.save(os.path.join(ATUAL, "CANTATA_2026_SLIDES_ANIMADO.pptx" if animated else "CANTATA_2026_SLIDES_IMAGENS.pptx"))
