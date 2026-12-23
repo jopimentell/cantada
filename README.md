@@ -4,6 +4,9 @@
 
 **https://we.tl/t-EiJpRXiFsFwxPamL**
 
+**CANTATA_2026_4_16x9_LEVE_720p** (telão 16:9, para computador com pouca memória):
+https://we.tl/t-owsPvuzPAG5Ukt3B
+
 O GitHub limita cada arquivo a 100 MB, por isso os PowerPoints estão em partes na pasta `SLIDES`.
 Baixe o repositório (Code > Download ZIP), extraia e dê dois cliques em `JUNTAR_SLIDES.bat`.
 
