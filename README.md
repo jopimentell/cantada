@@ -1,5 +1,9 @@
 # Cantata de Natal 2026 - slides
 
+## Baixar os PowerPoints
+
+**https://we.tl/t-EiJpRXiFsFwxPamL**
+
 O GitHub limita cada arquivo a 100 MB, por isso os PowerPoints estão em partes na pasta `SLIDES`.
 Baixe o repositório (Code > Download ZIP), extraia e dê dois cliques em `JUNTAR_SLIDES.bat`.
 
