@@ -1,3 +1,4 @@
+import re
 """Pastas cronológicas + PowerPoints (sem Flow).
 Uso: python -I build_ordem.py imagens   -> 07_ORDEM_CRONOLOGICA (vídeo pronto, senão imagens) + CANTATA_2026_SLIDES_IMAGENS.pptx
      python -I build_ordem.py animar    -> anima as imagens com ffmpeg (zoom/pan lento, dissolvências) em 08_ANIMACOES_SEM_VEO
@@ -20,6 +21,7 @@ FPS, W, H = 24, 1920, 1080
 # (pasta imagens, prefixo take, pasta final Veo, filtro nome final, rótulo, tipo, duração de cada imagem (film) ou ciclo (loop), áudio)
 S = [
  ("00_abertura_titulo","take02","00_abertura_titulo","","Cena 00 - Abertura (titulo da cantata)","loop",24,None),
+ ("00b_estrelas","","00b_estrelas","","Cena 00b - Estrelas (espera)","film",0,None),
  ("01_abertura_resumo","","01_abertura_resumo","","Cena 01 - Abertura (Eu sou a historia)","film",13.1,None),
  ("02_livro_abrindo","","02_livro_abrindo","","Cena 02 - O livro abrindo","film",10,None),
  ("03_clipe_danca","","03_clipe_danca","","Cena 03 - Clipe Quero Conhecer Jesus","film",0,"03_quero_conhecer_jesus_6m00s.mp3"),
@@ -141,8 +143,23 @@ def animate(scene):
 
 # ------------------------------------------------------------------ PPT
 NS = {"p": "http://schemas.openxmlformats.org/presentationml/2006/main"}
-def timing_xml(spid):
-    return f"""<p:timing xmlns:p="{NS['p']}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
+MUDO = ("Cena 03 ", "Cena 11 ", "Cena 12b", "Ovelha")                          # pedido do usuario: musicas e ovelha sem som
+AMBIENTE = ("Cena 04 ", "Noe - Arca", "Noe - Arco-iris", "Cena 06 ")          # som ambiente ligado (pedido do usuario)
+SEM_LOOP = ("Cena 01 ", "Cena 03b")                                                        # toca uma vez e para no ultimo quadro
+
+def tratar_audio(v, label, base):
+    """Liga/desliga o som de cada cena. Ambiente muito baixo ganha volume (media ~ -24 dB, sem estourar)."""
+    d = os.path.join(BASE, "_TRABALHO", "audio_cenas"); os.makedirs(d, exist_ok=True)
+    o = os.path.join(d, base + ".mp4")
+    if any(k in label for k in MUDO) or not any(k in label for k in AMBIENTE):
+        run([FF, "-y", "-v", "error", "-i", v, "-map", "0:v", "-c", "copy", "-an", "-movflags", "+faststart", o]); return o
+    r = subprocess.run([FF, "-hide_banner", "-i", v, "-vn", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    mean, peak = (float(re.search(k + r": (-?[0-9.]+) dB", r).group(1)) for k in ("mean_volume", "max_volume"))
+    g = max(0.0, min(-24.0 - mean, -1.0 - peak))
+    run([FF, "-y", "-v", "error", "-i", v, "-c:v", "copy", "-af", f"volume={g:.1f}dB", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", o]); return o
+
+def timing_xml(spid, loop=True):
+    x = f"""<p:timing xmlns:p="{NS['p']}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>
 <p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>
 <p:par><p:cTn id="3" fill="hold"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond></p:stCondLst><p:childTnLst>
 <p:par><p:cTn id="4" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>
@@ -154,11 +171,22 @@ def timing_xml(spid):
 <p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>
 <p:video><p:cMediaNode vol="100000" showWhenStopped="0"><p:cTn id="7" repeatCount="indefinite" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="5"/></p:cond></p:stCondLst><p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync></p:cTn><p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl></p:cMediaNode></p:video>
 </p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>"""
+    return x if loop else x.replace(' repeatCount="indefinite"', "").replace('showWhenStopped="0"', 'showWhenStopped="1"')
+
+VARIANTE = os.environ.get("VARIANTE", "normal")      # normal | 43 | 43_720
+VF = {"normal": "scale=1920:1080:force_original_aspect_ratio=decrease",
+      "43":     "crop=ih*4/3:ih,scale=1440:1080",
+      "43_720": "crop=ih*4/3:ih,scale=960:720"}
+ENC = {"normal": ["-crf", "25", "-b:a", "128k"], "43": ["-crf", "24", "-b:a", "128k"],
+       "43_720": ["-crf", "26", "-maxrate", "1800k", "-bufsize", "3600k", "-profile:v", "main", "-tune", "fastdecode", "-r", "24", "-b:a", "96k"]}
+NOME = {"normal": "CANTATA_2026_1_NORMAL_16x9.pptx", "43": "CANTATA_2026_2_4x3_QUALIDADE_NORMAL.pptx", "43_720": "CANTATA_2026_3_4x3_LEVE_720p.pptx"}
+# na versao leve, loops longos levam so UM ciclo (o PowerPoint repete sozinho): mesmo efeito, arquivo bem menor
+CICLO = (("Arca", 18.625), ("Abraao - Tenda", 18.625), ("Abraao - Deserto", 18.625), ("Abraao - Altar", 18.625), ("Cena 04 ", 8.5833))
 
 class Deck:
     def __init__(self, aux):
         self.prs = Presentation()
-        self.prs.slide_width, self.prs.slide_height = Emu(12192000), Emu(6858000)
+        self.prs.slide_width, self.prs.slide_height = (Emu(12192000), Emu(6858000)) if VARIANTE == "normal" else (Emu(9144000), Emu(6858000))
         self.aux = aux; os.makedirs(aux, exist_ok=True)
     def _slide(self):
         s = self.prs.slides.add_slide(self.prs.slide_layouts[6])
@@ -167,16 +195,17 @@ class Deck:
     def video(self, src, label, name):
         v = os.path.join(self.aux, name + "_ppt.mp4")
         if not os.path.exists(v):
-            run([FF, "-y", "-v", "error", "-i", src, "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease", "-c:v", "libx264", "-crf", "25",
-                 "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", v])
+            corte = next((["-t", str(s)] for k, s in CICLO if k in label), []) if VARIANTE == "43_720" else []
+            run([FF, "-y", "-v", "error", "-i", src, *corte, "-vf", VF[VARIANTE], "-c:v", "libx264", "-preset", "medium", "-pix_fmt", "yuv420p",
+                 "-c:a", "aac", *ENC[VARIANTE], "-movflags", "+faststart", v])
         po = os.path.join(self.aux, name + "_poster.jpg")
         if not os.path.exists(po):
-            run([FF, "-y", "-v", "error", "-ss", "0.5", "-i", v, "-frames:v", "1", "-vf", "scale=1280:-1", po])
+            run([FF, "-y", "-v", "error", "-ss", "0.5", "-i", v, "-frames:v", "1", "-vf", "scale=960:-1", po])
         s = self._slide()
         mv = s.shapes.add_movie(v, 0, 0, self.prs.slide_width, self.prs.slide_height, poster_frame_image=po, mime_type="video/mp4")
         for t in s._element.findall("p:timing", NS): s._element.remove(t)
-        s._element.append(etree.fromstring(timing_xml(mv.shape_id)))
-        s.notes_slide.notes_text_frame.text = f"{label} | video em loop infinito; avance para a proxima cena."
+        s._element.append(etree.fromstring(timing_xml(mv.shape_id, not any(k in label for k in SEM_LOOP))))
+        s.notes_slide.notes_text_frame.text = f"{label} | " + ("toca UMA vez e para no final." if any(k in label for k in SEM_LOOP) else "video em loop infinito; avance para a proxima cena.")
     def picture(self, img, label):
         s = self._slide()
         s.shapes.add_picture(img, 0, 0, self.prs.slide_width, self.prs.slide_height)
@@ -188,10 +217,10 @@ class Deck:
 def build(mode):
     animated = mode == "animado"
     ATUAL = os.path.join(BASE, "ARQUIVOS FINAIS", "ATUAL")
-    folder = os.path.join(ATUAL, "VIDEOS_FINAIS" if animated else "IMAGENS_E_VIDEOS_EM_ORDEM")
+    folder = os.path.join(ATUAL, "VIDEOS_FINAIS" if animated else "IMAGENS_E_VIDEOS_EM_ORDEM") if VARIANTE == "normal" else os.path.join(BASE, "_TRABALHO", "ordem_" + VARIANTE)
     shutil.rmtree(folder, ignore_errors=True); os.makedirs(folder)
-    extras = os.path.join(ATUAL, "EXTRAS"); os.makedirs(extras, exist_ok=True)
-    deck = Deck(os.path.join(BASE, "_TRABALHO", "aux_animado" if animated else "aux_imagens"))
+    extras = os.path.join(ATUAL, "EXTRAS") if VARIANTE == "normal" else os.path.join(folder, "EXTRAS"); os.makedirs(extras, exist_ok=True)
+    deck = Deck(os.path.join(BASE, "_TRABALHO", ("aux_animado" if animated else "aux_imagens") + ("" if VARIANTE == "normal" else "_" + VARIANTE)))
     tr = final(TRANS, "")
     items, n, prev = [], 0, None
     entries = [(s, s[0].split("_")[0]) for s in S]
@@ -211,9 +240,10 @@ def build(mode):
         prev = grp
         if "Eden de noite" in label:
             tv = final(EXTRA[0], "")
-            if tv: deck.video(tv, "Trovao (entre Eden de dia e Eden de noite)", "trovao_antes_noite")
+            if tv: deck.video(tratar_audio(tv, "Trovao (mudo)", "trovao_mudo"), "Trovao (entre Eden de dia e Eden de noite)", "trovao_antes_noite")
         if v:
-            shutil.copy2(v, os.path.join(folder, base + ("_VEO_e_ANIMADO" if ("Cena 15" in label or "12b" in label) else "_ANIMADO" if (src_kind == "anim" or any(k in label for k in ("Cena 01 ","Cena 03 "))) else "_MONTAGEM" if "03b" in label else "_VEO") + ".mp4"))
+            v = tratar_audio(v, label, base)
+            shutil.copy2(v, os.path.join(folder, base + ("_VEO_e_ANIMADO" if ("Cena 15" in label or "12b" in label) else "_ANIMADO" if (src_kind == "anim" or any(k in label for k in ("Cena 00b","Cena 01 ","Cena 03 "))) else "_MONTAGEM" if "03b" in label else "_VEO") + ".mp4"))
             deck.video(v, label, base)
             print(("VIDEO  " if src_kind == "veo" else "ANIM   ") + label)
         else:
@@ -225,10 +255,10 @@ def build(mode):
     t = final(EXTRA[0], "")
     if t:
         n += 1
-        shutil.copy2(t, os.path.join(extras, f"{slug(EXTRA[1])}.mp4"))
+        shutil.copy2(tratar_audio(t, "Trovao (mudo)", "trovao_mudo"), os.path.join(extras, f"{slug(EXTRA[1])}.mp4"))
     if tr:
         shutil.copy2(tr, os.path.join(extras, "transicao_tela_preta.mp4"))
-    deck.save(os.path.join(ATUAL, "CANTATA_2026_SLIDES_ANIMADO.pptx" if animated else "CANTATA_2026_SLIDES_IMAGENS.pptx"))
+    deck.save(os.path.join(ATUAL, NOME[VARIANTE] if animated else "CANTATA_2026_SLIDES_IMAGENS.pptx"))
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "imagens"

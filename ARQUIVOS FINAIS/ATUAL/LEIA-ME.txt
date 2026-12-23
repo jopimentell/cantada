@@ -1,16 +1,12 @@
-CANTATA DE NATAL 2026 - "A Historia Mais Bela"  (versao ATUAL)
+CANTATA DE NATAL 2026 - "A Historia Mais Bela" (versao v12)
 
-ARQUIVOS DESTA PASTA
-  CANTATA_2026_SLIDES_ANIMADO.pptx   -> PowerPoint SO com videos (26 slides): cada cena em loop infinito, tela preta so entre
-                                        danca>eden, eden>noe, noe>abraao e mar vermelho>maria.
-  CANTATA_2026_SLIDES_IMAGENS.pptx   -> versao com videos prontos + imagens (1 imagem por slide onde ainda nao ha video).
-  VIDEOS_FINAIS\                     -> os videos finais, na ordem da cantata. O nome mostra a ORIGEM:
-        _VEO           = video gerado no Gemini/Veo
-        _ANIMADO       = imagem gerada no Gemini, animada no ffmpeg (zoom/pan lento + particulas) - sera trocada por Veo quando houver cota
-        _VEO_e_ANIMADO = mistura (cena 15: seus videos do coral em Veo + imagens animadas)
-  EXTRAS\                            -> trovao (3:20 com o audio), transicao de tela preta e videos do coral limpos (sem marca d'agua).
+SLIDES (29 cada, mesma ordem):
+  CANTATA_2026_1_NORMAL_16x9.pptx            652 MB  telao 16:9
+  CANTATA_2026_2_4x3_QUALIDADE_NORMAL.pptx   589 MB  tela 4:3 (corta as laterais)
+  CANTATA_2026_3_4x3_LEVE_720p.pptx          165 MB  tela 4:3, para o computador de 4 GB
+VIDEOS_FINAIS\  os videos soltos, na ordem.   EXTRAS\  trovao (mudo), tela preta, videos do coral.
 
-SITUACAO v10
-Refeitas: abertura 01 (45 s de fala + 20 s), criacao (cena nova antes do Eden), danca 03 (audio novo 2:33), Mar Vermelho (77 s: refrao 2x + estrofe),
-casa de Maria (so a janela) e cena nova "MinhAlma Engrandece" (4:12). Nomes: _VEO = video Veo; _ANIMADO = imagens animadas; _MONTAGEM = cortes do seu video.
+Sem loop (tocam uma vez): abertura "Eu sou a historia", criacao. As demais ficam em loop ate avancar.
+Som ligado: jardim (3), arca, arco-iris, Abraao (tenda, deserto, altar). O resto e mudo (inclusive ovelha e musicas).
+No computador fraco: copie o arquivo para o disco dele antes de abrir e feche os outros programas.
 GitHub: https://github.com/jopimentell/cantada
